@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", serif;
+  box-sizing: border-box;
+  color: lightgray;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #233;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.wrapper, .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  border: 2px solid lightgray;
+  border-radius: 7px;
+  padding: 10px;
+  width: 450px;
+  height: 565px;
+  flex-shrink: 0;
+  box-shadow: 0 0 9px rgba(0, 0, 0, 0.5);
+}
+
+.container {
+  flex-direction:column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.top-section {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid lightgray;
+}
+.top-section span {
+  margin-bottom: 5px;
+}
+
+.btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 0 5px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  background: lightgray;
+}
+.btn:active {
+  background: rgb(160, 160, 160);
+}
+
+
+.top-section span {
+  font-size: 25px;
+}
+
+.main-section {
+  background: transparent;
+  width: 400px; 
+  height: 400px;
+  margin: 20px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-section .snake-container {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: repeat(38, 1fr) / repeat(38, 1fr);
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.6);
+  margin-bottom: 5px;
+}
+
+.main-section .score-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.main-section .score-details span, 
+.main-section .score-details p{
+  color: lightgray;
+}
+
+.snake {
+  background: lightgreen;
+  z-index: 100;
+  border-radius: 50px;
+}
+.snake-container .food {
+  background: red;
+  z-index: 1;
+  border-radius: 50%;
+}
+
+.bottom-section {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid lightgray;
+}
+
+.bottom-section div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bottom-section .btn {
+  padding: 4px 20px;
+}
