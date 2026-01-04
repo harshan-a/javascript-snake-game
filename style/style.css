@@ -6,6 +6,7 @@
   font-family: "Poppins", serif;
   box-sizing: border-box;
   color: lightgray;
+  user-select: none;
 }
 
 body {

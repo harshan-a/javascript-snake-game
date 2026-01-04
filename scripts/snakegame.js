@@ -3,8 +3,8 @@ import {rendering} from './scripts.js';
 
 export class SnakeGame {
   snakeX = 19; snakeY = 19; foodX = 1; foodY = 1;
-  movement = 'right';
-  movingDirection;
+  movement = 'right'; // movement - used to defines the direction to move;
+  movingDirection; // movingDirection - stores the moving direction of snake for some constraints;
   score = 0; 
   highScore = localStorage.getItem('score') || 0; 
   intervalId;
@@ -57,6 +57,7 @@ export class SnakeGame {
   }
 
   startGame(btnElem) {
+    // method to start the game
     if(!this.gameStatus) {
       this.callingMovement();
       btnElem.innerHTML = 'Pause';
@@ -70,15 +71,23 @@ export class SnakeGame {
   }
 
   callingMovement() {
+    // method to move the snake by continously calling the movementFunc;
     this.intervalId = setInterval(() => {
       this.movementFunc(this.movement);
     }, 150);
   }
 
   generateFood() {
-    const x = Math.floor(Math.random() * 38) + 1;
+    // method to generate the randam position (x, y) for food and just store it into foodX and foodY, return nothing; 
+    const x = Math.floor(Math.random() * 38) + 1; 
     const y = Math.floor(Math.random() * 38) + 1;
+    // Math.random() - gives the random float value between 0 to 1 (include 0 but not 1);
+    // Math.random() * 38 - gives the random float value between 0 to 38 (include 0 but does not give 38, end on 37.999, since 1 is not given by Math.random());
+    // Math.floor(Math.random() * 38) - Math.floor() returns the floor value of float as integer, therefore it gives the value from 0 to 37 (include both 0 and 37);
+    // Therefore, Math.floor(Math.random() * 38) + 1 - gives the random integer value between 1 to 38 (include both 1 and 38);
+
     if(this.snakePositionCheck(x, y)) {
+      // the food position does not match any snake tail position;
       this.generateFood();
       return;
     }
@@ -91,17 +100,22 @@ export class SnakeGame {
       localStorage.setItem('score', this.score);
   }
 
-  assignSnakePosition() {
-    document.querySelector('.snake').style.gridArea = `
+  assignSnakeHeadPosition() {
+    // method to assign the snake position(x, y) to snakehead;
+    // store the head positions in top of the snakeTailPositions array to track the head;
+    document.querySelector('.snake-head').style.gridArea = `
       ${this.snakeX} / ${this.snakeY}
     `;
-    this.snakeTailPositions.unshift({
+    this.snakeTailPositions.unshift({ // push into top of the array;
       snakeX : this.snakeX,
       snakeY : this.snakeY
     });
   }
 
   updateSnake() {
+    // method to add a tail to snake if its eats food;
+    // push the tail number into snakeTailCount array;
+    // increase the score by 1;
     const check1 = this.foodX === this.snakeX;
     const check2 = this.foodY === this.snakeY;
     if(check1 && check2) {
@@ -117,6 +131,8 @@ export class SnakeGame {
       const snakeHTML = `<div class="snake snake-${snakeTailNum}"></div>`;
       document.querySelector('.snake-container').innerHTML += snakeHTML;
 
+      // the below code will slice(start_index, end_index) the snakeTailPositions array to snakeTailCount + 1, to keep the snakeTailPositions array small and reduce memory;
+      // + 1 is important, since slice not include the value of end_index;
       this.snakeTailPositions = this.snakeTailPositions.slice(0, this.snakeTailCount.length + 1);
 
       this.score++;
@@ -125,6 +141,7 @@ export class SnakeGame {
   }
 
   snakePositionCheck(x, y) {
+    // method to check if snake head's next move hits the snake tail;
     let result = false;
     this.snakeTailCount.forEach(tailNum => {
       const obj = this.snakeTailPositions[tailNum];
@@ -137,6 +154,7 @@ export class SnakeGame {
 
 
   snakeTailMovementFunc() {
+    // method to assign position to each snake tail;
     this.snakeTailCount.forEach(tailNum => {
       const obj = this.snakeTailPositions[tailNum];
       document.querySelector(`.snake-${tailNum}`).style.gridArea = `${obj.snakeX} / ${obj.snakeY}`;
@@ -147,7 +165,7 @@ export class SnakeGame {
     clearInterval(this.intervalId);
     this.loadScoreToStorage();
     alert(`lose the game with score ${this.score}`);
-    rendering();
+    rendering(); // this func is imported from scripts.js;
   }
 
   movementFunc(move) {
@@ -157,7 +175,7 @@ export class SnakeGame {
         return;
       }
       this.snakeX--;
-      this.assignSnakePosition();
+      this.assignSnakeHeadPosition();
       this.updateSnake();    
       this.snakeTailMovementFunc();
       this.movingDirection = 'up';
@@ -169,7 +187,7 @@ export class SnakeGame {
         return;
       }
       this.snakeX++;
-      this.assignSnakePosition();
+      this.assignSnakeHeadPosition();
       this.updateSnake();
       this.snakeTailMovementFunc();
       this.movingDirection = 'down';
@@ -180,7 +198,7 @@ export class SnakeGame {
         return;
       }
       this.snakeY--;
-      this.assignSnakePosition();
+      this.assignSnakeHeadPosition();
       this.updateSnake();
       this.snakeTailMovementFunc();
       this.movingDirection = 'left';
@@ -191,7 +209,7 @@ export class SnakeGame {
         return;
       }
       this.snakeY++;
-      this.assignSnakePosition();
+      this.assignSnakeHeadPosition();
       this.updateSnake();    
       this.snakeTailMovementFunc();
       this.movingDirection = 'right';
